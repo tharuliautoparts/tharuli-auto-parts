@@ -302,6 +302,38 @@ header .brand-logo { flex:0 0 auto; }
     </div>
   </div>
 </section>
+ 
+<section class="find-parts" id="find-parts">
+  <div class="wrap">
+    <h2>FIND PARTS BY VEHICLE</h2>
+    <p>Select your vehicle to find suitable spare parts.</p>
+
+    <div class="find-parts-box">
+      <select id="partVehicleType">
+        <option value="">Select Vehicle Type</option>
+        <option value="Cars">Cars</option>
+        <option value="Vans">Vans</option>
+        <option value="Lorries & Trucks">Lorries & Trucks</option>
+        <option value="Buses">Buses</option>
+      </select>
+
+      <select id="partVehicleBrand" disabled>
+        <option value="">Select Brand</option>
+      </select>
+
+      <select id="partVehicleModel" disabled>
+        <option value="">Select Model</option>
+      </select>
+
+      <button type="button" id="findPartsButton">
+        FIND PARTS
+      </button>
+
+      <p id="findPartsMessage"></p>
+    </div>
+  </div>
+</section>
+
 <section class="catalogue" id="catalogue">
 <div class="wrap">
 
