@@ -185,8 +185,22 @@ function setLang(next){lang=next;document.documentElement.lang=lang;document.que
 langBtn.addEventListener('click',()=>setLang(lang==='en'?'si':'en'));
 document.getElementById('year').textContent=new Date().getFullYear();
 const search=document.getElementById('search'),filter=document.getElementById('vehicleFilter');
-function applyFilter(){const q=search.value.toLowerCase(),v=filter.value;document.querySelectorAll('#catalogueCards .empty-card').forEach(card=>{const matchesText=card.textContent.toLowerCase().includes(q);const matchesVehicle=!v||!card.dataset.category||card.dataset.category===v;card.style.display=matchesText&&matchesVehicle?'':'none';});}
-search.addEventListener('input',applyFilter);filter.addEventListener('change',applyFilter);
-document.querySelectorAll('[data-filter]').forEach(link=>link.addEventListener('click',()=>{filter.value=link.dataset.filter;applyFilter()}));
+
+function applyFilter(){
+ const q=search.value.toLowerCase().trim();
+ const v=filter.value;
+ let count=0;
+
+ document.querySelectorAll('#catalogueCards .empty-card').forEach(card=>{
+  const matchesText=card.textContent.toLowerCase().includes(q);
+  const matchesBrand=!v||card.dataset.brand===v;
+  const show=matchesText&&matchesBrand;
+
+  card.style.display=show?'':'none';
+  if(show) count++;
+ });
+
+ document.getElementById('noResults').style.display=count?'none':'block';
+}
 </script>
 </body></html>
