@@ -301,6 +301,13 @@ function applyFilter(){
 const noResults = document.getElementById('noResults');
 if (noResults) noResults.style.display = count ? 'none' : 'block';
 }
+ function selectBrand(brand) {
+  filter.value = brand;
+  applyFilter();
+
+  document.getElementById('catalogue')
+    .scrollIntoView({ behavior: 'smooth' });
+}
 </script>
 <a href="https://wa.me/94724632632"
    target="_blank"
