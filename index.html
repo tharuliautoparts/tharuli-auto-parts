@@ -87,6 +87,60 @@ header .brand-logo { flex:0 0 auto; }
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+ 
+.opening-hours {
+  padding: 45px 0;
+  background: #111;
+  color: white;
+}
+
+.opening-hours h2 {
+  color: #e53935;
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 27px;
+}
+
+.hours-card {
+  max-width: 650px;
+  margin: auto;
+  padding: 25px;
+  background: #1c1c1c;
+  border: 1px solid #e53935;
+  border-radius: 12px;
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid #444;
+}
+
+.hours-row strong {
+  color: #e53935;
+  text-align: right;
+}
+
+.poya-note {
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 18px;
+}
+
+@media (max-width: 480px) {
+  .hours-row {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .hours-row strong {
+    text-align: left;
+  }
+}
+
 </style>
 
 </head>
