@@ -109,17 +109,70 @@ header .brand-logo { flex:0 0 auto; }
 </div>
 </div></section>
 
-<section class="catalogue" id="catalogue"><div class="wrap"><div class="section-head"><div class="eyebrow" data-en="Spare parts" data-si="වාහන අමතර කොටස්">Spare parts</div><h2 data-en="Online parts catalogue" data-si="මාර්ගගත අමතර කොටස් නාමාවලිය">Online parts catalogue</h2><p data-en="Search the catalogue or choose a vehicle type. Product listings can be added as your stock details are confirmed." data-si="නාමාවලිය සොයන්න හෝ වාහන වර්ගයක් තෝරන්න. තොග තොරතුරු තහවුරු කළ පසු නිෂ්පාදන එක් කළ හැකිය.">Search the catalogue or choose a vehicle type. Product listings can be added as your stock details are confirmed.</p></div>
- <div class="tools"><input id="search" type="search" placeholder="Search parts or keywords…" aria-label="Search parts"><select id="vehicleFilter" aria-label="Filter vehicle"><option value="">All vehicle types</option><option>Cars</option><option>Vans</option><option>Buses</option><option>Lorries</option></select></div>
- <div class="catalogue-note" data-en="Catalogue setup: no individual products or stock levels have been published yet. Contact us with your vehicle model and part name/number for an availability check." data-si="නාමාවලිය සකස් කිරීම: නිෂ්පාදන හෝ තොග ප්‍රමාණ තවම ඇතුළත් කර නැත. කොටස තිබේදැයි පරීක්ෂා කිරීමට වාහන මාදිලිය සහ කොටසේ නම/අංකය සමඟ අප අමතන්න.">Catalogue setup: no individual products or stock levels have been published yet. Contact us with your vehicle model and part name/number for an availability check.</div>
- <div class="empty-grid" id="catalogueCards">
-  <div class="empty-card" data-category="Cars"><b>🚗 Cars</b><p data-en="Ask us about compatible car spare parts." data-si="කාර් සඳහා ගැළපෙන අමතර කොටස් ගැන විමසන්න.">Ask us about compatible car spare parts.</p></div>
-  <div class="empty-card" data-category="Vans"><b>🚐 Vans</b><p data-en="Ask us about compatible van spare parts." data-si="වෑන් සඳහා ගැළපෙන අමතර කොටස් ගැන විමසන්න.">Ask us about compatible van spare parts.</p></div>
-  <div class="empty-card" data-category="Buses"><b>🚌 Buses</b><p data-en="Ask us about compatible bus spare parts." data-si="බස් සඳහා ගැළපෙන අමතර කොටස් ගැන විමසන්න.">Ask us about compatible bus spare parts.</p></div>
-  <div class="empty-card" data-category="Lorries"><b>🚚 Lorries & Trucks</b><p data-en="Ask us about compatible lorry and truck spare parts." data-si="ලොරි සහ ට්‍රක් රථ සඳහා ගැළපෙන අමතර කොටස් ගැන විමසන්න.">Ask us about compatible lorry and truck spare parts.</p></div>
-  <div class="empty-card"><b data-en="Need a specific part?" data-si="විශේෂ කොටසක් අවශ්‍යද?">Need a specific part?</b><p data-en="Send us the part name, number or a photo to enquire." data-si="විමසීම සඳහා කොටසේ නම, අංකය හෝ ඡායාරූපයක් එවන්න.">Send us the part name, number or a photo to enquire.</p></div>
-  <div class="empty-card"><b data-en="Not sure what fits?" data-si="ගැළපෙන කොටස ගැන සැකද?">Not sure what fits?</b><p data-en="Share your vehicle make, model and year when contacting us." data-si="අප අමතන විට වාහනයේ නිෂ්පාදකයා, මාදිලිය සහ වර්ෂය සඳහන් කරන්න.">Share your vehicle make, model and year when contacting us.</p></div>
- </div></div></section>
+
+<section class="catalogue" id="catalogue">
+<div class="wrap">
+
+<div class="section-head">
+<div class="eyebrow">Spare parts</div>
+<h2>Online Parts Catalogue</h2>
+<p>Search spare parts by vehicle brand or part name.</p>
+</div>
+
+<div class="tools">
+<input id="search" type="search" placeholder="Search part name...">
+
+<select id="vehicleFilter">
+<option value="">All vehicle brands</option>
+<option>Toyota</option>
+<option>Honda</option>
+<option>Nissan</option>
+<option>Suzuki</option>
+<option>Mitsubishi</option>
+<option>Mazda</option>
+<option>Isuzu</option>
+<option>Mitsubishi Fuso</option>
+<option>Hino</option>
+<option>Tata</option>
+<option>Ashok Leyland</option>
+<option>Yutong</option>
+</select>
+</div>
+
+<div class="empty-grid" id="catalogueCards">
+
+<div class="empty-card" data-brand="Toyota">
+<b>Toyota</b><p>Oil Filter</p>
+</div>
+
+<div class="empty-card" data-brand="Toyota">
+<b>Toyota</b><p>Brake Pad</p>
+</div>
+
+<div class="empty-card" data-brand="Nissan">
+<b>Nissan</b><p>Air Filter</p>
+</div>
+
+<div class="empty-card" data-brand="Honda">
+<b>Honda</b><p>Clutch Plate</p>
+</div>
+
+<div class="empty-card" data-brand="Mitsubishi">
+<b>Mitsubishi</b><p>Fuel Filter</p>
+</div>
+
+<div class="empty-card" data-brand="Isuzu">
+<b>Isuzu</b><p>Brake Shoe</p>
+</div>
+
+</div>
+<p id="noResults" style="display:none;color:#ff626d;margin-top:20px;">
+No matching parts found.
+</p>
+
+</div>
+</section>
+
 <section id="about"><div class="wrap about-grid"><div><div class="eyebrow" data-en="About our business" data-si="අපගේ ව්‍යාපාරය ගැන">About our business</div><h2 data-en="Tharuli Auto Parts" data-si="තරුලි ඔටෝ පාට්ස්">Tharuli Auto Parts</h2><p style="color:var(--muted)" data-en="We are building a convenient place for customers to browse vehicle spare-parts categories and enquire about the parts they need. Our catalogue is designed for cars, vans, buses, lorries and other motor vehicles." data-si="පාරිභෝගිකයන්ට වාහන අමතර කොටස් කාණ්ඩ පිරික්සා අවශ්‍ය කොටස් පිළිබඳ විමසීමට පහසු ස්ථානයක් අපි සකස් කරමින් සිටිමු. අපගේ නාමාවලිය කාර්, වෑන්, බස්, ලොරි සහ අනෙකුත් මෝටර් රථ සඳහා සැලසුම් කර ඇත.">We are building a convenient place for customers to browse vehicle spare-parts categories and enquire about the parts they need. Our catalogue is designed for cars, vans, buses, lorries and other motor vehicles.</p></div>
  <div class="about-box"><h3 data-en="Our vehicle range" data-si="අපගේ වාහන පරාසය">Our vehicle range</h3><div class="tick"><i>✓</i><span data-en="Cars, vans, buses and lorries" data-si="කාර්, වෑන්, බස් සහ ලොරි">Cars, vans, buses and lorries</span></div><div class="tick"><i>✓</i><span data-en="Other motor vehicle categories" data-si="අනෙකුත් මෝටර් රථ කාණ්ඩ">Other motor vehicle categories</span></div><div class="tick"><i>✓</i><span data-en="Availability enquiries by part name or number" data-si="කොටසේ නම හෝ අංකය අනුව විමසීම්">Availability enquiries by part name or number</span></div><div class="tick"><i>×</i><span data-en="Three-wheelers and motorcycles are not included" data-si="ත්‍රිරෝද රථ සහ යතුරුපැදි ඇතුළත් නොවේ">Three-wheelers and motorcycles are not included</span></div></div>
 </div></section>
