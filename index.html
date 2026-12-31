@@ -78,43 +78,58 @@ header .brand-logo { flex:0 0 auto; }
  <div class="hero-art"><div class="art-text"><strong>TAP</strong><span>THARULI AUTO PARTS</span></div></div>
 </div></section>
 <section id="vehicles"><div class="wrap"><div class="section-head"><div class="eyebrow" data-en="What we cover" data-si="අපගේ වාහන කාණ්ඩ">What we cover</div><h2 data-en="Parts for your vehicle" data-si="ඔබේ වාහනයට අවශ්‍ය අමතර කොටස්">Parts for your vehicle</h2><p data-en="Browse by vehicle category. Contact us to check availability for the part you need." data-si="වාහන වර්ගය අනුව තෝරන්න. ඔබට අවශ්‍ය කොටස තිබේදැයි විමසීමට අප අමතන්න.">Browse by vehicle category. Contact us to check availability for the part you need.</p></div>
- 
+
 <div class="vehicle-grid">
 
   <div class="vehicle">
     <div class="symbol">🚗</div>
     <h3 data-en="Cars" data-si="කාර්">Cars</h3>
     <p>Passenger vehicles</p>
-    <p><strong>Available Brands:</strong></p>
-    <p>Toyota • Honda • Nissan • Suzuki • Mitsubishi • Mazda</p>
+    <p><strong>Available Brands</strong></p>
+    <button onclick="selectBrand('Toyota')">Toyota</button>
+    <button onclick="selectBrand('Honda')">Honda</button>
+    <button onclick="selectBrand('Nissan')">Nissan</button>
+    <button onclick="selectBrand('Suzuki')">Suzuki</button>
+    <button onclick="selectBrand('Mitsubishi')">Mitsubishi</button>
+    <button onclick="selectBrand('Mazda')">Mazda</button>
   </div>
 
   <div class="vehicle">
     <div class="symbol">🚐</div>
     <h3 data-en="Vans" data-si="වෑන්">Vans</h3>
     <p>Personal and commercial vans</p>
-    <p><strong>Available Brands:</strong></p>
-    <p>Toyota • Nissan • Mitsubishi • Mazda</p>
+    <p><strong>Available Brands</strong></p>
+    <button onclick="selectBrand('Toyota')">Toyota</button>
+    <button onclick="selectBrand('Nissan')">Nissan</button>
+    <button onclick="selectBrand('Mitsubishi')">Mitsubishi</button>
+    <button onclick="selectBrand('Mazda')">Mazda</button>
   </div>
 
   <div class="vehicle">
     <div class="symbol">🚌</div>
     <h3 data-en="Buses" data-si="බස්">Buses</h3>
     <p>Passenger transport</p>
-    <p><strong>Available Brands:</strong></p>
-    <p>Isuzu • Tata • Ashok Leyland • Yutong</p>
+    <p><strong>Available Brands</strong></p>
+    <button onclick="selectBrand('Isuzu')">Isuzu</button>
+    <button onclick="selectBrand('Tata')">Tata</button>
+    <button onclick="selectBrand('Ashok Leyland')">Ashok Leyland</button>
+    <button onclick="selectBrand('Yutong')">Yutong</button>
   </div>
 
   <div class="vehicle">
     <div class="symbol">🚚</div>
     <h3 data-en="Lorries & Trucks" data-si="ලොරි සහ ට්‍රක් රථ">Lorries & Trucks</h3>
     <p>Light and heavy-duty vehicles</p>
-    <p><strong>Available Brands:</strong></p>
-    <p>Isuzu • Mitsubishi Fuso • Hino • Tata • Ashok Leyland</p>
+    <p><strong>Available Brands</strong></p>
+    <button onclick="selectBrand('Isuzu')">Isuzu</button>
+    <button onclick="selectBrand('Mitsubishi Fuso')">Mitsubishi Fuso</button>
+    <button onclick="selectBrand('Hino')">Hino</button>
+    <button onclick="selectBrand('Tata')">Tata</button>
+    <button onclick="selectBrand('Ashok Leyland')">Ashok Leyland</button>
   </div>
 
 </div>
-</div></section>
+</section>
 
 
  <section class="catalogue" id="item-list">
