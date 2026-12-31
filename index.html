@@ -298,7 +298,8 @@ function applyFilter(){
   if(show) count++;
  });
 
- document.getElementById('noResults').style.display=count?'none':'block';
+const noResults = document.getElementById('noResults');
+if (noResults) noResults.style.display = count ? 'none' : 'block';
 }
 </script>
 <a href="https://wa.me/94724632632"
