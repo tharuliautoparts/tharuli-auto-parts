@@ -544,6 +544,7 @@ if (noResults) noResults.style.display = count ? 'none' : 'block';
    ☎
 </a>
  
+
 <script>
 const vehicleBrands = {
   "Cars": ["Toyota", "Honda", "Nissan", "Suzuki", "Mitsubishi", "Mazda"],
@@ -552,29 +553,77 @@ const vehicleBrands = {
   "Buses": ["Isuzu", "Tata", "Ashok Leyland", "Yutong"]
 };
 
+const vehicleModels = {
+  "Cars": {
+    "Toyota": ["Corolla", "Axio", "Allion", "Premio", "Aqua", "Prius", "Vitz", "Yaris", "Camry"],
+    "Honda": ["Civic", "Fit", "Vezel", "Grace", "CR-V", "Insight"],
+    "Nissan": ["March", "Sunny", "Note", "X-Trail", "Teana", "Leaf"],
+    "Suzuki": ["Alto", "Wagon R", "Swift", "Celerio", "Baleno", "Dzire"],
+    "Mitsubishi": ["Lancer", "Montero", "Outlander", "ASX", "Galant"],
+    "Mazda": ["Demio", "Axela", "Atenza", "CX-5", "CX-3", "Mazda 3"]
+  },
+
+  "Vans": {
+    "Toyota": ["Hiace", "TownAce", "LiteAce", "Regius Ace"],
+    "Nissan": ["Caravan", "NV200", "Vanette", "Urvan"],
+    "Mitsubishi": ["Delica", "L300", "Minicab"],
+    "Mazda": ["Bongo", "Bongo Brawny", "E-Series"]
+  },
+
+  "Lorries & Trucks": {
+    "Isuzu": ["Elf", "Forward", "Giga"],
+    "Mitsubishi Fuso": ["Canter", "Fighter", "Super Great"],
+    "Hino": ["Dutro", "Ranger", "Profia"],
+    "Tata": ["LPT", "Prima", "Ultra"],
+    "Ashok Leyland": ["Dost", "Partner", "Ecomet", "Boss"]
+  },
+
+  "Buses": {
+    "Isuzu": ["Journey", "Erga", "Gala"],
+    "Tata": ["Starbus", "LP 909", "LP 1512"],
+    "Ashok Leyland": ["Viking", "Oyster", "Sunshine"],
+    "Yutong": ["ZK Series", "C Series", "E Series"]
+  }
+};
+
 const vehicleTypeSelect = document.getElementById("partVehicleType");
 const vehicleBrandSelect = document.getElementById("partVehicleBrand");
 const vehicleModelSelect = document.getElementById("partVehicleModel");
 
 vehicleTypeSelect.addEventListener("change", function () {
-  const selectedType = this.value;
+  const type = this.value;
 
   vehicleBrandSelect.innerHTML = '<option value="">Select Brand</option>';
   vehicleModelSelect.innerHTML = '<option value="">Select Model</option>';
 
-  vehicleBrandSelect.disabled = true;
   vehicleModelSelect.disabled = true;
 
-  if (vehicleBrands[selectedType]) {
-    vehicleBrands[selectedType].forEach(function (brand) {
-      const option = document.createElement("option");
-      option.value = brand;
-      option.textContent = brand;
-      vehicleBrandSelect.appendChild(option);
-    });
+  (vehicleBrands[type] || []).forEach(function (brand) {
+    const option = document.createElement("option");
+    option.value = brand;
+    option.textContent = brand;
+    vehicleBrandSelect.appendChild(option);
+  });
 
-    vehicleBrandSelect.disabled = false;
-  }
+  vehicleBrandSelect.disabled = !vehicleBrands[type];
+});
+
+vehicleBrandSelect.addEventListener("change", function () {
+  const type = vehicleTypeSelect.value;
+  const brand = this.value;
+
+  vehicleModelSelect.innerHTML = '<option value="">Select Model</option>';
+
+  const models = vehicleModels[type]?.[brand] || [];
+
+  models.forEach(function (model) {
+    const option = document.createElement("option");
+    option.value = model;
+    option.textContent = model;
+    vehicleModelSelect.appendChild(option);
+  });
+
+  vehicleModelSelect.disabled = models.length === 0;
 });
 </script>
 
