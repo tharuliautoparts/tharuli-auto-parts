@@ -495,6 +495,39 @@ if (noResults) noResults.style.display = count ? 'none' : 'block';
   document.getElementById('catalogue')
     .scrollIntoView({ behavior: 'smooth' });
 }
+ 
+document.getElementById("findPartsButton").addEventListener("click", function () {
+  const type = document.getElementById("partVehicleType").value;
+  const brand = document.getElementById("partVehicleBrand").value;
+  const model = document.getElementById("partVehicleModel").value;
+  const message = document.getElementById("findPartsMessage");
+
+  if (!type || !brand || !model) {
+    message.textContent = "Please select vehicle type, brand and model.";
+    return;
+  }
+
+  let count = 0;
+
+  document.querySelectorAll("#catalogueCards .empty-card").forEach(card => {
+    const matchesBrand = card.dataset.brand === brand;
+    const matchesModel = card.dataset.model === model;
+
+    const show = matchesBrand && matchesModel;
+    card.style.display = show ? "" : "none";
+
+    if (show) count++;
+  });
+
+  message.textContent = count
+    ? count + " matching spare part(s) found."
+    : "No matching parts found. Please contact us to check availability.";
+
+  document.getElementById("catalogue").scrollIntoView({
+    behavior: "smooth"
+  });
+});
+
 </script>
 <a href="https://wa.me/94724632632"
    target="_blank"
