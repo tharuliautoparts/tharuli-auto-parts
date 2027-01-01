@@ -543,4 +543,39 @@ if (noResults) noResults.style.display = count ? 'none' : 'block';
    box-shadow:0 4px 12px #0005;">
    ☎
 </a>
+ 
+<script>
+const vehicleBrands = {
+  "Cars": ["Toyota", "Honda", "Nissan", "Suzuki", "Mitsubishi", "Mazda"],
+  "Vans": ["Toyota", "Nissan", "Mitsubishi", "Mazda"],
+  "Lorries & Trucks": ["Isuzu", "Mitsubishi Fuso", "Hino", "Tata", "Ashok Leyland"],
+  "Buses": ["Isuzu", "Tata", "Ashok Leyland", "Yutong"]
+};
+
+const vehicleTypeSelect = document.getElementById("partVehicleType");
+const vehicleBrandSelect = document.getElementById("partVehicleBrand");
+const vehicleModelSelect = document.getElementById("partVehicleModel");
+
+vehicleTypeSelect.addEventListener("change", function () {
+  const selectedType = this.value;
+
+  vehicleBrandSelect.innerHTML = '<option value="">Select Brand</option>';
+  vehicleModelSelect.innerHTML = '<option value="">Select Model</option>';
+
+  vehicleBrandSelect.disabled = true;
+  vehicleModelSelect.disabled = true;
+
+  if (vehicleBrands[selectedType]) {
+    vehicleBrands[selectedType].forEach(function (brand) {
+      const option = document.createElement("option");
+      option.value = brand;
+      option.textContent = brand;
+      vehicleBrandSelect.appendChild(option);
+    });
+
+    vehicleBrandSelect.disabled = false;
+  }
+});
+</script>
+
 </body></html>
